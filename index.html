@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARY — La technologie, autrement.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090807;color:#f5eee4;font-family:Arial,sans-serif}
+header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #393027;background:#090807;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;letter-spacing:6px;font-weight:bold;color:#e8c99e}
+nav{display:flex;gap:18px}
+nav a{color:#d2c2ad;text-decoration:none;font-size:13px}
+button{cursor:pointer;font:inherit}
+.hero{min-height:480px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(#0005,#0009),url('novary-background.jpg') center/cover no-repeat}
+.hero h1{font-size:clamp(48px,12vw,85px);letter-spacing:12px;color:#f2d5ae;text-shadow:0 3px 25px #000}
+.hero p{letter-spacing:4px;margin:18px 0 30px;font-size:13px}
+.gold-btn{background:linear-gradient(110deg,#b88b55,#f3d9b2);border:0;color:#17100a;padding:14px 25px;font-weight:bold;letter-spacing:2px;text-decoration:none;display:inline-block}
+section{padding:65px 6%}
+.heading{text-align:center;margin-bottom:30px}
+.heading small{color:#c6a77f;letter-spacing:4px}
+.heading h2{font-size:29px;letter-spacing:3px;margin-top:12px}
+.tools{max-width:950px;margin:0 auto 30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+input,select{background:#171411;color:#f5eee4;border:1px solid #574631;padding:13px;border-radius:3px;min-width:0}
+#search{flex:1;min-width:190px}
+.categories{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.categories button{background:#171411;color:#d9c4a8;border:1px solid #574631;padding:10px 15px}
+.categories button.active{background:#c9a477;color:#120d08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1100px;margin:auto}
+.product{background:linear-gradient(145deg,#211b15,#100e0c);border:1px solid #493a29;padding:20px}
+.visual{height:155px;background:linear-gradient(140deg,#3b3024,#15110d);display:flex;align-items:center;justify-content:center;font-size:65px;color:#e4c69f;margin-bottom:20px}
+.product h3{letter-spacing:2px;font-size:15px}
+.product p{color:#b9aa98;font-size:13px;line-height:1.6;margin:12px 0}
+.price{color:#e5c394;font-size:19px;margin-bottom:15px}
+.add{width:100%;padding:12px;background:#c9a477;border:0;color:#120d08;font-weight:bold}
+.cartbar{position:fixed;bottom:15px;right:15px;z-index:8;background:#c9a477;color:#120d08;border:0;padding:15px 20px;font-weight:bold;box-shadow:0 3px 20px #0008}
+.panel{display:none;position:fixed;z-index:10;inset:0;background:#000b;align-items:center;justify-content:center;padding:15px}
+.panel.open{display:flex}
+.panel-content{background:#17130f;border:1px solid #98764e;width:100%;max-width:460px;max-height:85vh;overflow:auto;padding:25px}
+.panel h2{color:#e6c49a;margin-bottom:20px}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #493a29}
+.panel-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.panel-actions button{padding:12px;flex:1;border:0}
+.close{background:#39312a;color:white}
+.checkout{background:#c9a477;color:#120d08;font-weight:bold}
+.notice{color:#c6a77f;font-size:12px;line-height:1.6;margin-top:15px}
+.about{text-align:center;background:#14110e}
+.about p{max-width:600px;margin:20px auto;color:#b9aa98;line-height:1.8}
+footer{text-align:center;padding:28px;color:#887967;border-top:1px solid #393027;font-size:12px}
+@media(max-width:500px){header{padding:0 4%}nav{gap:10px}nav a{font-size:11px}.hero{min-height:390px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NOVARY</div>
+<nav>
+<a href="#produits">Collections</a>
+<a href="#marque">Notre marque</a>
+</nav>
+</header>
+
+<div class="hero">
+<div>
+<h1>NOVARY</h1>
+<p>LA TECHNOLOGIE, AUTREMENT.</p>
+<a class="gold-btn" href="#produits">DÉCOUVRIR</a>
+</div>
+</div>
+
+<section id="produits">
+<div class="heading">
+<small>LA COLLECTION</small>
+<h2>Nos essentiels</h2>
+</div>
+
+<div class="tools">
+<input id="search" type="search" placeholder="Rechercher un produit..." oninput="renderProducts()">
+</div>
+
+<div class="categories">
+<button class="active" onclick="setCategory('Tous',this)">Tout</button>
+<button onclick="setCategory('Supports',this)">Supports</button>
+<button onclick="setCategory('Connectivité',this)">Connectivité</button>
+</div>
+
+<div class="grid" id="products"></div>
+</section>
+
+<section class="about" id="marque">
+<div class="heading">
+<small>NOTRE PHILOSOPHIE</small>
+<h2>Less, but better.</h2>
+</div>
+<p>NOVARY imagine un univers où technologie et design se rencontrent. Une esthétique raffinée, des lignes épurées et une attention portée aux détails.</p>
+</section>
+
+<footer>© 2026 NOVARY — LA TECHNOLOGIE, AUTREMENT.</footer>
+
+<button class="cartbar" onclick="openCart()">PANIER (<span id="count">0</span>)</button>
+
+<div class="panel" id="cartPanel">
+<div class="panel-content">
+<h2>Mon panier</h2>
+<div id="cartItems"></div>
+<h3 style="margin-top:20px">Total : <span id="total">0,00 €</span></h3>
+<div class="panel-actions">
+<button class="close" onclick="closePanels()">Fermer</button>
+<button class="checkout" onclick="openCheckout()">Commander</button>
+</div>
+</div>
+</div>
+
+<div class="panel" id="checkoutPanel">
+<div class="panel-content">
+<h2>Votre commande</h2>
+<p id="orderSummary"></p>
+<p class="notice">Ceci est une page de démonstration. Aucun paiement réel n'est possible. Ne saisissez aucune donnée bancaire.</p>
+<div class="panel-actions">
+<button class="close" onclick="closePanels()">Retour</button>
+<button class="checkout" onclick="finishDemo()">Terminer la démo</button>
+</div>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"NOVARY STAND",description:"Support téléphone au design minimaliste.",price:24.90,category:"Supports",symbol:"▱"},
+{id:2,name:"NOVARY AIR",description:"Support élégant pour ordinateur portable.",price:34.90,category:"Supports",symbol:"▰"},
+{id:3,name:"NOVARY HUB",description:"Hub USB-C pour une connectivité pratique.",price:44.90,category:"Connectivité",symbol:"◇"}
+];
+
+let cart=[];
+let category="Tous";
+
+function setCategory(value,button){
+category=value;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
+}
+
+function renderProducts(){
+const query=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>
+(category==="Tous"||p.category===category)&&
+(p.name.toLowerCase().includes(query)||p.description.toLowerCase().includes(query))
+);
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<article class="product">
+<div class="visual">${p.symbol}</div>
+<h3>${p.name}</h3>
+<p>${p.description}</p>
+<div class="price">${p.price.toFixed(2).replace(".",",")} €</div>
+<button class="add" onclick="addToCart(${p.id})">AJOUTER AU PANIER</button>
+</article>`).join("")||"<p>Aucun produit trouvé.</p>";
+}
+
+function addToCart(id){
+const item=cart.find(p=>p.id===id);
+if(item)item.quantity++;
+else cart.push({...products.find(p=>p.id===id),quantity:1});
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.quantity,0);
+document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price*p.quantity,0).toFixed(2).replace(".",",")+" €";
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
+<div class="cart-line">
+<span>${p.name}<br>Quantité : ${p.quantity}</span>
+<span>${(p.price*p.quantity).toFixed(2).replace(".",",")} €<br>
+<button onclick="removeItem(${p.id})" style="background:none;color:#e6c49a;border:0">Retirer</button></span>
+</div>`).join(""):"<p>Ton panier est vide.</p>";
+}
+
+function removeItem(id){
+cart=cart.filter(p=>p.id!==id);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cartPanel").classList.add("open");
+}
+function openCheckout(){
+if(!cart.length){alert("Ton panier est vide.");return;}
+document.getElementById("cartPanel").classList.remove("open");
+document.getElementById("orderSummary").textContent=
+"Articles : "+cart.reduce((s,p)=>s+p.quantity,0)+" — Total : "+document.getElementById("total").textContent;
+document.getElementById("checkoutPanel").classList.add("open");
+}
+function closePanels(){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("open"));
+}
+function finishDemo(){
+alert("Merci d'avoir testé la démo NOVARY !");
+cart=[];
+updateCart();
+closePanels();
+}
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
