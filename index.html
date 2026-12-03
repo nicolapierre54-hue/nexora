@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARY | La technologie, autrement.</title>
+<style>
+:root {
+  --bg:#090807;
+  --panel:#17130f;
+  --gold:#d4ae7c;
+  --light:#f5eadb;
+  --muted:#a99b89;
+  --line:#493a29;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--light);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {
+  min-height:72px;
+  padding:12px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:#090807f5;
+  z-index:5;
+}
+.logo {
+  font-size:23px;
+  letter-spacing:6px;
+  color:var(--gold);
+  font-weight:bold;
+}
+nav {display:flex;gap:12px;align-items:center}
+nav a {
+  font-size:12px;
+  color:var(--light);
+  text-decoration:none;
+}
+.hero {
+  min-height:430px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:35px 15px;
+  background:
+    linear-gradient(#0005,#0009),
+    url('novary-background.jpg') center/cover no-repeat,
+    radial-gradient(#493a29,#090807);
+}
+.hero h1 {
+  font-size:clamp(48px,12vw,85px);
+  letter-spacing:12px;
+  color:#f2d5ae;
+  text-shadow:0 3px 25px #000;
+}
+.hero p {letter-spacing:4px;margin:18px 0 28px;font-size:12px}
+.gold {
+  background:linear-gradient(110deg,#b88b55,#f3d9b2);
+  color:#17100a;
+  border:0;
+  padding:13px 20px;
+  font-weight:bold;
+}
+.outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:10px 13px;
+}
+section {padding:55px 5%}
+.heading {text-align:center;margin-bottom:28px}
+.heading small {color:var(--gold);letter-spacing:4px}
+.heading h2 {font-size:27px;letter-spacing:3px;margin-top:12px}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  background:#100e0b;
+  color:var(--light);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+.tools {
+  max-width:950px;
+  margin:0 auto 22px;
+  display:flex;
+  gap:10px;
+}
+#search {flex:1}
+.categories {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.categories button {
+  background:#17130f;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:10px 14px;
+}
+.categories button.active {
+  background:var(--gold);
+  color:#17100a;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px;
+  max-width:1100px;
+  margin:auto;
+}
+.product {
+  background:linear-gradient(145deg,#211b15,#100e0c);
+  border:1px solid var(--line);
+  padding:17px;
+  min-width:0;
+}
+.product img,.placeholder {
+  width:100%;
+  height:175px;
+  object-fit:cover;
+  background:#30261c;
+  margin-bottom:17px;
+}
+.placeholder {
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:60px;
+}
+.product h3 {letter-spacing:2px;font-size:15px}
+.product p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:10px 0;
+}
+.price {
+  color:var(--gold);
+  font-size:19px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.oldprice {
+  text-decoration:line-through;
+  color:#8c8175;
+  font-size:13px;
+  margin-left:7px;
+}
+.sale {color:#f1c68e;font-size:11px}
+.product .gold {width:100%;margin-top:8px}
+.cartfloat {
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:8;
+  background:var(--gold);
+  color:#120d08;
+  border:0;
+  padding:15px 19px;
+  font-weight:bold;
+}
+.panel {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+.panel.open {display:flex}
+.panel-content {
+  background:#17130f;
+  border:1px solid var(--gold);
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+  padding:22px;
+}
+.panel-content h2 {color:var(--gold);margin-bottom:18px}
+.line {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+}
+.line small {color:var(--muted)}
+.qty {display:flex;align-items:center;gap:7px}
+.qty button {
+  padding:6px 10px;
+  background:#30261c;
+  color:white;
+  border:1px solid var(--line);
+}
+.actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions button {flex:1;padding:12px}
+.close {background:#39312a;color:white;border:0}
+.field {margin:12px 0}
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+.formgrid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.full {grid-column:1/-1}
+.admin {
+  background:#100e0b;
+  border-top:1px solid var(--line);
+}
+.admin-intro,.notice {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:12px 0 20px;
+}
+.admin-product {
+  padding:12px;
+  border:1px solid var(--line);
+  margin:8px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+}
+.admin-product button {padding:8px;font-size:12px}
+.discountbox {
+  border:1px solid var(--line);
+  padding:13px;
+  margin:15px 0;
+}
+.payment-option {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border:1px solid var(--line);
+  padding:13px;
+  margin:8px 0;
+}
+.payment-option input {width:auto}
+.about {text-align:center;background:#14110e}
+.about p {
+  max-width:600px;
+  margin:20px auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#887967;
+  border-top:1px solid var(--line);
+  font-size:12px;
+}
+@media(max-width:500px) {
+  header {padding:12px 3%}
+  .logo {font-size:18px;letter-spacing:4px}
+  nav {gap:8px}
+  nav a {font-size:10px}
+  .formgrid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NOVARY</div>
+  <nav>
+    <a href="#produits">Boutique</a>
+    <a href="#marque">Marque</a>
+    <button class="outline" onclick="openAdminLogin()">ADMIN</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>NOVARY</h1>
+    <p>LA TECHNOLOGIE, AUTREMENT.</p>
+    <a class="gold" href="#produits">DÉCOUVRIR</a>
+  </div>
+</div>
+
+<section id="produits">
+  <div class="heading">
+    <small>COLLECTION NOVARY</small>
+    <h2>Nos essentiels</h2>
+  </div>
+  <div class="tools">
+    <input id="search" placeholder="Rechercher un produit..." oninput="renderProducts()">
+  </div>
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="about" id="marque">
+  <div class="heading">
+    <small>NOTRE PHILOSOPHIE</small>
+    <h2>Less, but better.</h2>
+  </div>
+  <p>NOVARY imagine un univers où technologie et design se rencontrent. Une esthétique raffinée, des lignes épurées et une attention portée aux détails.</p>
+</section>
+
+<section class="admin" id="gestion" style="display:none">
+  <div class="heading">
+    <small>ESPACE ADMINISTRATEUR</small>
+    <h2>Gestion NOVARY</h2>
+  </div>
+
+  <p class="admin-intro">
+    Ajoute, modifie et supprime tes produits et promotions.
+  </p>
+
+  <h3>Ajouter un produit</h3>
+  <div class="formgrid">
+    <div class="field">
+      <label>Nom du produit</label>
+      <input id="pname" placeholder="NOVARY STAND">
+    </div>
+    <div class="field">
+      <label>Prix en euros</label>
+      <input id="pprice" type="number" min="0.01" step=".01">
+    </div>
+    <div class="field">
+      <label>Catégorie</label>
+      <input id="pcat" placeholder="Supports">
+    </div>
+    <div class="field">
+      <label>Réduction en %</label>
+      <input id="pdiscount" type="number" min="0" max="90" value="0">
+    </div>
+    <div class="field full">
+      <label>Description</label>
+      <textarea id="pdesc" rows="2"></textarea>
+    </div>
+    <div class="field full">
+      <label>Photo depuis ton iPhone</label>
+      <input id="pimage" type="file" accept="image/*">
+    </div>
+    <div class="field full">
+      <label>Ou adresse URL de l'image</label>
+      <input id="purl" placeholder="https://...">
+    </div>
+  </div>
+  <button class="gold" onclick="saveProduct()">AJOUTER LE PRODUIT</button>
+
+  <h3 style="margin-top:25px">Produits existants</h3>
+  <div id="adminProducts"></div>
+
+  <div class="discountbox">
+    <h3>Créer un code promo</h3>
+    <div class="formgrid">
+      <div class="field">
+        <label>Nom du code</label>
+        <input id="cname" placeholder="NOVARY10">
+      </div>
+      <div class="field">
+        <label>Réduction en %</label>
+        <input id="cvalue" type="number" min="1" max="90">
+      </div>
+    </div>
+    <button class="gold" onclick="saveCoupon()">CRÉER LE CODE</button>
+    <div id="couponList"></div>
+  </div>
+
+  <button class="outline" onclick="logoutAdmin()">VERROUILLER L'ADMINISTRATION</button>
+  <p class="notice">
+    Cette version est une démonstration. L'espace n'est pas protégé par une authentification serveur.
+  </p>
+</section>
+
+<footer>© 2026 NOVARY — LA TECHNOLOGIE, AUTREMENT.</footer>
+
+<button class="cartfloat" onclick="openCart()">
+  PANIER (<span id="count">0</span>)
+</button>
+
+<!-- CONNEXION ADMIN -->
+<div class="panel" id="adminLogin">
+  <div class="panel-content">
+    <h2>Accès administrateur</h2>
+    <p>Entre ton code secret.</p>
+    <br>
+    <input id="adminPassword" type="password" placeholder="Code secret">
+    <p id="adminError" class="notice"></p>
+    <div class="actions">
+      <button class="close" onclick="closePanels()">Annuler</button>
+      <button class="gold" onclick="checkAdmin()">Déverrouiller</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANIER -->
+<div class="panel" id="cartPanel">
+  <div class="panel-content">
+    <h2>Mon panier</h2>
+    <div id="cartItems"></div>
+
+    <div class="discountbox">
+      <label>Code promo</label>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <input id="couponInput" placeholder="NOVARY10">
+        <button class="gold" onclick="applyCoupon()">Appliquer</button>
+      </div>
+      <p id="couponMessage" class="notice"></p>
+    </div>
+
+    <p>Sous-total : <span id="subtotal"></span></p>
+    <p>Réductions : <span id="discountTotal"></span></p>
+    <h3>Total : <span id="total"></span></h3>
+
+    <div class="actions">
+      <button class="close" onclick="closePanels()">Continuer</button>
+      <button class="gold" onclick="openCheckout()">Commander</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAIEMENT DEMO -->
+<div class="panel" id="checkoutPanel">
+  <div class="panel-content">
+    <h2>Finaliser la commande</h2>
+    <p id="checkoutTotal"></p>
+    <h3>Moyen de paiement</h3>
+
+    <label class="payment-option">
+      <input type="radio" name="payment" value="Carte bancaire" checked>
+      Carte bancaire
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="PayPal">
+      PayPal
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="payment" value="Apple Pay">
+      Apple Pay
+    </label>
+
+    <p class="notice">
+      Simulation uniquement. Aucun paiement ne sera effectué. Ne saisis aucune donnée bancaire.
+    </p>
+
+    <div class="actions">
+      <button class="close" onclick="backToCart()">Retour</button>
+      <button class="gold" onclick="finishDemo()">Confirmer la démo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODIFICATION PRODUIT -->
+<div class="panel" id="editPanel">
+  <div class="panel-content">
+    <h2>Modifier le produit</h2>
+    <input type="hidden" id="editId">
+
+    <div class="field">
+      <label>Nom</label>
+      <input id="editName">
+    </div>
+    <div class="field">
+      <label>Prix</label>
+      <input id="editPrice" type="number" min="0.01" step=".01">
+    </div>
+    <div class="field">
+      <label>Catégorie</label>
+      <input id="editCategory">
+    </div>
+    <div class="field">
+      <label>Réduction (%)</label>
+      <input id="editDiscount" type="number" min="0" max="90">
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea id="editDescription" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label>Nouvelle photo</label>
+      <input id="editImage" type="file" accept="image/*">
+    </div>
+    <div class="field">
+      <label>URL de la photo</label>
+      <input id="editUrl">
+    </div>
+
+    <div class="actions">
+      <button class="close" onclick="closePanels()">Annuler</button>
+      <button class="gold" onclick="updateProduct()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* CONFIGURATION */
+const ADMIN_CODE = "NOVARY-4826";
+
+const initialProducts = [
+  {
+    id:1,
+    name:"NOVARY STAND",
+    price:24.90,
+    category:"Supports",
+    discount:0,
+    description:"Support téléphone au design minimaliste.",
+    image:"",
+    symbol:"▱"
+  },
+  {
+    id:2,
+    name:"NOVARY AIR",
+    price:34.90,
+    category:"Supports",
+    discount:0,
+    description:"Support élégant pour ordinateur portable.",
+    image:"",
+    symbol:"▰"
+  },
+  {
+    id:3,
+    name:"NOVARY HUB",
+    price:44.90,
+    category:"Connectivité",
+    discount:0,
+    description:"Hub USB-C pour une connectivité pratique.",
+    image:"",
+    symbol:"◇"
+  }
+];
+
+function loadData(key, fallback) {
+  try {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : fallback;
+  } catch(error) {
+    return fallback;
+  }
+}
+
+let products = loadData("novaryProducts", initialProducts);
+let coupons = loadData("novaryCoupons", []);
+let cart = [];
+let activeCategory = "Tout";
+let appliedCoupon = null;
+let adminUnlocked = false;
+
+function persist() {
+  try {
+    localStorage.setItem("novaryProducts", JSON.stringify(products));
+    localStorage.setItem("novaryCoupons", JSON.stringify(coupons));
+  } catch(error) {
+    alert("Stockage plein. Essaie une image plus légère.");
+  }
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function money(value) {
+  return Number(value).toFixed(2).replace(".", ",") + " €";
+}
+
+function actualPrice(product) {
+  return product.price * (1 - (product.discount || 0) / 100);
+}
+
+/* ADMINISTRATION */
+
+function openAdminLogin() {
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminError").textContent = "";
+  document.getElementById("adminLogin").classList.add("open");
+}
+
+function checkAdmin() {
+  const entered = document.getElementById("adminPassword").value;
+
+  if (entered === ADMIN_CODE) {
+    adminUnlocked = true;
+    closePanels();
+
+    const section = document.getElementById("gestion");
+    section.style.display = "block";
+    renderAdmin();
+
+    section.scrollIntoView({behavior:"smooth"});
+  } else {
+    document.getElementById("adminError").textContent =
+      "Code incorrect. Accès refusé.";
+  }
+}
+
+function logoutAdmin() {
+  adminUnlocked = false;
+  document.getElementById("gestion").style.display = "none";
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminLogin").classList.remove("open");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function requireAdmin() {
+  if (!adminUnlocked) {
+    alert("Accès administrateur requis.");
+    return false;
+  }
+  return true;
+}
+
+/* CATEGORIES ET RECHERCHE */
+
+function renderCategories() {
+  const categories = [
+    "Tout",
+    ...new Set(products.map(p => p.category).filter(Boolean))
+  ];
+
+  document.getElementById("categories").innerHTML =
+    categories.map(category => `
+      <button class="${activeCategory === category ? "active" : ""}"
+        data-category="${safe(category)}">
+        ${safe(category)}
+      </button>
+    `).join("");
+
+  document.querySelectorAll("[data-category]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      renderCategories();
+      renderProducts();
+    });
+  });
+}
+
+function renderProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = products.filter(product =>
+    (activeCategory === "Tout" || product.category === activeCategory) &&
+    (
+      product.name.toLowerCase().includes(query) ||
+      product.description.toLowerCase().includes(query)
+    )
+  );
+
+  document.getElementById("products").innerHTML = filtered.map(product => `
+    <article class="product">
+      ${
+        product.image
+        ? `<img src="${safe(product.image)}" alt="${safe(product.name)}">`
+        : `<div class="placeholder">${safe(product.symbol || "◇")}</div>`
+      }
+      <h3>${safe(product.name)}</h3>
+      <p>${safe(product.description)}</p>
+      ${product.discount ? `<div class="sale">-${product.discount}% DE RÉDUCTION</div>` : ""}
+      <div class="price">
+        ${money(actualPrice(product))}
+        ${product.discount ? `<span class="oldprice">${money(product.price)}</span>` : ""}
+      </div>
+      <button class="gold" data-add="${product.id}">AJOUTER AU PANIER</button>
+    </article>
+  `).join("") || "<p>Aucun produit trouvé.</p>";
+
+  document.querySelectorAll("[data-add]").forEach(button => {
+    button.addEventListener("click", () => {
+      addToCart(Number(button.dataset.add));
+    });
+  });
+}
+
+/* PRODUITS */
+
+function saveProduct() {
+  if (!requireAdmin()) return;
+
+  const name = document.getElementById("pname").value.trim();
+  const price = Number(document.getElementById("pprice").value);
+  const file = document.getElementById("pimage").files[0];
+  const imageUrl = document.getElementById("purl").value.trim();
+  const discount = Number(document.getElementById("pdiscount").value) || 0;
+
+  if (!name || !Number.isFinite(price) || price <= 0 ||
+      !Number.isFinite(discount) || discount < 0 || discount > 90) {
+    alert("Vérifie le nom, le prix et la réduction.");
+    return;
+  }
+
+  const product = {
+    id:Date.now(),
+    name,
+    price,
+    category:document.getElementById("pcat").value.trim() || "Autres",
+    discount,
+    description:document.getElementById("pdesc").value.trim(),
+    image:imageUrl,
+    symbol:"◇"
+  };
+
+  function finish(image) {
+    product.image = image || imageUrl;
+    products.push(product);
+    persist();
+    renderAll();
+
+    ["pname","pprice","pcat","pdiscount","pdesc","purl","pimage"]
+      .forEach(id => document.getElementById(id).value = "");
+
+    alert("Produit ajouté !");
+  }
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      alert("Choisis un fichier image valide.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => finish(reader.result);
+    reader.onerror = () => alert("Impossible de lire cette image.");
+    reader.readAsDataURL(file);
+  } else {
+    finish(imageUrl);
+  }
+}
+
+function editProduct(id) {
+  if (!requireAdmin()) return;
+
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  document.getElementById("editId").value = id;
+  document.getElementById("editName").value = product.name;
+  document.getElementById("editPrice").value = product.price;
+  document.getElementById("editCategory").value = product.category;
+  document.getElementById("editDiscount").value = product.discount || 0;
+  document.getElementById("editDescription").value = product.description;
+  document.getElementById("editUrl").value = "";
+  document.getElementById("editImage").value = "";
+
+  document.getElementById("editPanel").classList.add("open");
+}
+
+function updateProduct() {
+  if (!requireAdmin()) return;
+
+  const id = Number(document.getElementById("editId").value);
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const name = document.getElementById("editName").value.trim();
+  const price = Number(document.getElementById("editPrice").value);
+  const discount = Number(document.getElementById("editDiscount").value) || 0;
+
+  if (!name || !Number.isFinite(price) || price <= 0 ||
+      !Number.isFinite(discount) || discount < 0 || discount > 90) {
+    alert("Vérifie le nom, le prix et la réduction.");
+    return;
+  }
+
+  function finish(image) {
+    product.name = name;
+    product.price = price;
+    product.category =
+      document.getElementById("editCategory").value.trim() || "Autres";
+    product.discount = discount;
+    product.description =
+      document.getElementById("editDescription").value.trim();
+
+    const url = document.getElementById("editUrl").value.trim();
+    if (image) product.image = image;
+    else if (url) product.image = url;
+
+    persist();
+    closePanels();
+    renderAll();
+  }
+
+  const file = document.getElementById("editImage").files[0];
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      alert("Choisis une image valide.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => finish(reader.result);
+    reader.onerror = () => alert("Impossible de lire cette image.");
+    reader.readAsDataURL(file);
+  } else {
+    finish("");
+  }
+}
+
+function deleteProduct(id) {
+  if (!requireAdmin()) return;
+  if (!confirm("Supprimer cet article ?")) return;
+
+  products = products.filter(p => p.id !== id);
+  cart = cart.filter(p => p.id !== id);
+
+  persist();
+  renderAll();
+}
+
+function renderAdmin() {
+  if (!adminUnlocked) return;
+
+  document.getElementById("adminProducts").innerHTML =
+    products.map(product => `
+      <div class="admin-product">
+        <div>
+          <strong>${safe(product.name)}</strong><br>
+          <small>${money(product.price)} · ${product.discount || 0}% de réduction</small>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="outline" data-edit="${product.id}">Modifier</button>
+          <button class="outline" data-delete="${product.id}">Supprimer</button>
+        </div>
+      </div>
+    `).join("") || "Aucun produit.";
+
+  document.querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => editProduct(Number(button.dataset.edit)));
+  });
+
+  document.querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteProduct(Number(button.dataset.delete)));
+  });
+
+  document.getElementById("couponList").innerHTML = coupons.map(coupon => `
+    <div class="line">
+      <span>${safe(coupon.code)} — ${coupon.discount}%</span>
+      <button class="outline" data-coupon-delete="${safe(coupon.code)}">Supprimer</button>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("[data-coupon-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteCoupon(button.dataset.couponDelete));
+  });
+}
+
+/* CODES PROMO */
+
+function saveCoupon() {
+  if (!requireAdmin()) return;
+
+  const code = document.getElementById("cname").value.trim().toUpperCase();
+  const discount = Number(document.getElementById("cvalue").value);
+
+  if (!code || !Number.isFinite(discount) || discount < 1 || discount > 90) {
+    alert("Entre un code et une réduction entre 1 et 90 %.");
+    return;
+  }
+
+  if (coupons.some(c => c.code === code)) {
+    alert("Ce code existe déjà.");
+    return;
+  }
+
+  coupons.push({code, discount});
+  persist();
+  renderAdmin();
+
+  document.getElementById("cname").value = "";
+  document.getElementById("cvalue").value = "";
+  alert("Code promo créé !");
+}
+
+function deleteCoupon(code) {
+  if (!requireAdmin()) return;
+
+  coupons = coupons.filter(c => c.code !== code);
+
+  if (appliedCoupon === code) appliedCoupon = null;
+
+  persist();
+  renderAdmin();
+  updateCart();
+}
+
+/* PANIER */
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const item = cart.find(p => p.id === id);
+
+  if (item) item.quantity++;
+  else cart.push({id, quantity:1});
+
+  updateCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += delta;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+
+  updateCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function totals() {
+  let subtotal = 0;
+  let productDiscount = 0;
+
+  cart.forEach(item => {
+    const product = products.find(p => p.id === item.id);
+    if (!product) return;
+
+    subtotal += product.price * item.quantity;
+    productDiscount +=
+      (product.price - actualPrice(product)) * item.quantity;
+  });
+
+  const afterProducts = subtotal - productDiscount;
+  const coupon = coupons.find(c => c.code === appliedCoupon);
+  const couponDiscount = coupon
+    ? afterProducts * coupon.discount / 100
+    : 0;
+
+  return {
+    subtotal,
+    discount:productDiscount + couponDiscount,
+    total:Math.max(0, afterProducts - couponDiscount)
+  };
+}
+
+function updateCart() {
+  document.getElementById("count").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  document.getElementById("cartItems").innerHTML =
+    cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+      if (!product) return "";
+
+      return `
+        <div class="line">
+          <div>
+            <strong>${safe(product.name)}</strong><br>
+            <small>${money(actualPrice(product))} l'unité</small>
+          </div>
+          <div class="qty">
+            <button data-minus="${product.id}">−</button>
+            ${item.quantity}
+            <button data-plus="${product.id}">+</button>
+            <button data-remove="${product.id}">×</button>
+          </div>
+        </div>
+      `;
+    }).join("") || "<p>Ton panier est vide.</p>";
+
+  document.querySelectorAll("[data-minus]").forEach(button => {
+    button.addEventListener("click", () =>
+      changeQty(Number(button.dataset.minus), -1));
+  });
+
+  document.querySelectorAll("[data-plus]").forEach(button => {
+    button.addEventListener("click", () =>
+      changeQty(Number(button.dataset.plus), 1));
+  });
+
+  document.querySelectorAll("[data-remove]").forEach(button => {
+    button.addEventListener("click", () =>
+      removeFromCart(Number(button.dataset.remove)));
+  });
+
+  const result = totals();
+
+  document.getElementById("subtotal").textContent = money(result.subtotal);
+  document.getElementById("discountTotal").textContent = "-" + money(result.discount);
+  document.getElementById("total").textContent = money(result.total);
+}
+
+function applyCoupon() {
+  const code = document.getElementById("couponInput").value.trim().toUpperCase();
+  const coupon = coupons.find(c => c.code === code);
+
+  if (!coupon) {
+    appliedCoupon = null;
+    document.getElementById("couponMessage").textContent = "Code promo invalide.";
+  } else {
+    appliedCoupon = code;
+    document.getElementById("couponMessage").textContent =
+      "Code " + code + " appliqué !";
+  }
+
+  updateCart();
+}
+
+/* FENÊTRES ET PAIEMENT DÉMO */
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+}
+
+function openCheckout() {
+  if (!cart.length) {
+    alert("Ton panier est vide.");
+    return;
+  }
+
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("checkoutTotal").textContent =
+    "Total de la simulation : " + money(totals().total);
+
+  document.getElementById("checkoutPanel").classList.add("open");
+}
+
+function backToCart() {
+  document.getElementById("checkoutPanel").classList.remove("open");
+  openCart();
+}
+
+function closePanels() {
+  document.querySelectorAll(".panel").forEach(panel =>
+    panel.classList.remove("open"));
+}
+
+function finishDemo() {
+  const selected = document.querySelector('input[name="payment"]:checked');
+
+  if (!selected) {
+    alert("Choisis un moyen de paiement.");
+    return;
+  }
+
+  alert(
+    "Simulation terminée. Moyen sélectionné : " +
+    selected.value +
+    ". Aucun paiement réel effectué."
+  );
+
+  cart = [];
+  appliedCoupon = null;
+  document.getElementById("couponInput").value = "";
+  document.getElementById("couponMessage").textContent = "";
+
+  closePanels();
+  updateCart();
+}
+
+/* INITIALISATION */
+
+function renderAll() {
+  renderCategories();
+  renderProducts();
+  renderAdmin();
+  updateCart();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
